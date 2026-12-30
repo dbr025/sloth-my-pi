@@ -1,0 +1,434 @@
+:root {
+  color-scheme: light dark;
+  --fg: var(--vscode-foreground, #d5d7da);
+  --dim: var(--vscode-descriptionForeground, #a5a9b2);
+  --edge: var(--vscode-panel-border, #43474f);
+  --hover: var(--vscode-toolbar-hoverBackground, #80808026);
+  --accent: var(--vscode-textLink-foreground, #72bdff);
+  --focus: var(--vscode-focusBorder, #5696dc);
+  --pad: clamp(9px, 4vw, 20px);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden],
+.symbols {
+  display: none !important;
+}
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  font: var(--vscode-font-size, 13px)/1.5 var(--vscode-font-family, system-ui);
+  overflow: hidden;
+}
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  padding: 4px 6px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+button:hover:enabled {
+  background-color: var(--hover);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+}
+svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+  pointer-events: none;
+}
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--pad);
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+}
+main:has(#welcome:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+}
+#welcome {
+  margin: auto;
+  width: min(100%, 300px);
+  padding: 24px 2px;
+  text-align: center;
+}
+.logo {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  stroke-width: 1.45;
+  margin: 0 auto 12px;
+}
+h1 {
+  font-size: 1.32em;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+#suggestions {
+  margin: 18px auto 0;
+  width: fit-content;
+  display: grid;
+  gap: 3px;
+}
+#suggestions button {
+  text-align: left;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 7px 10px;
+}
+#suggestions svg {
+  color: var(--dim);
+}
+footer {
+  padding: 6px var(--pad) 7px;
+  flex: none;
+  overflow: auto;
+  max-height: 72vh;
+}
+#composer {
+  background: var(--vscode-input-background, #282b30);
+  border: 1px solid var(--vscode-input-border, var(--edge));
+  border-radius: 10px;
+  padding: 6px;
+}
+#composer:focus-within {
+  border-color: var(--focus);
+}
+#input {
+  width: 100%;
+  padding: 4px 5px 7px;
+  display: block;
+  min-height: 53px;
+  max-height: min(32vh, 250px);
+  resize: none;
+  outline: 0;
+  line-height: 1.5;
+  field-sizing: content;
+  color: var(--vscode-input-foreground, var(--fg));
+}
+#input::placeholder {
+  color: var(--vscode-input-placeholderForeground, var(--dim));
+}
+.controls,
+.meta,
+.setup {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.92em;
+}
+.controls button {
+  height: 26px;
+  gap: 3px;
+  padding: 4px;
+  flex: none;
+  color: var(--vscode-input-foreground, var(--fg));
+}
+.controls #model {
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 5px;
+}
+#model span,
+#root,
+#files button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#model i {
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: var(--dim);
+  flex: none;
+}
+#model.online i {
+  background: var(--vscode-testing-iconPassed, #52b990);
+}
+#model svg,
+#effort svg {
+  width: 12px;
+  height: 12px;
+}
+#effort span {
+  text-transform: capitalize;
+}
+#send {
+  margin-left: auto;
+  width: 26px;
+  border-radius: 50%;
+  color: var(--vscode-button-foreground, #fff);
+  background: var(--vscode-button-background, #2372bc);
+}
+#send:hover:enabled,
+.setup:not(.key-needed) #refresh:hover:enabled,
+.key-needed [data-action='key']:hover:enabled {
+  background: var(--vscode-button-hoverBackground, #2d87dc);
+}
+#send svg {
+  stroke-width: 2.2;
+}
+.meta {
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 7px 3px 0;
+  color: var(--dim);
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+#root:not(:empty) + span::before {
+  content: '·';
+  margin-right: 7px;
+}
+#context {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+#context svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.5;
+  stroke-linecap: butt;
+}
+#meter {
+  color: var(--accent);
+}
+#connect,
+#alert {
+  margin: 0 1px 10px;
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+  max-height: 25vh;
+  overflow: auto;
+}
+#alert {
+  color: var(--vscode-errorForeground, #ed8985);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+#connect .setup {
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.setup:not(.key-needed) #refresh,
+.key-needed [data-action='key'] {
+  background: var(--vscode-button-background, #2372bc);
+  color: var(--vscode-button-foreground, white);
+  padding: 5px 10px;
+}
+#files {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-height: 84px;
+  overflow: auto;
+}
+#files button {
+  font-size: 0.9em;
+  padding: 2px 5px;
+  max-width: 100%;
+  background: var(--hover);
+  border: 1px solid var(--edge);
+}
+#files svg {
+  width: 13px;
+  height: 13px;
+}
+#thread {
+  padding-top: 10px;
+}
+.row {
+  position: relative;
+  margin-bottom: 12px;
+}
+.user {
+  width: fit-content;
+  margin: 6px 0 17px auto;
+  max-width: 95%;
+  white-space: pre-wrap;
+  padding: 8px 12px;
+  border-radius: 12px 12px 3px 12px;
+  background: var(--vscode-chat-requestBubbleBackground, var(--hover));
+}
+.user small {
+  display: block;
+  margin-top: 5px;
+  color: var(--dim);
+}
+.thinking,
+.tool,
+.note,
+#progress {
+  font-size: 0.94em;
+  color: var(--dim);
+  margin: 6px 0;
+}
+summary {
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+  font-weight: 500;
+}
+details[open] summary {
+  color: var(--fg);
+}
+details div {
+  border-left: 2px solid var(--edge);
+  padding-left: 10px;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+.tool details div {
+  font-family: var(--vscode-editor-font-family, monospace);
+  max-height: 230px;
+  overflow: auto;
+}
+.assistant {
+  line-height: 1.58;
+  margin-top: 9px;
+}
+.assistant :is(h1, h2, h3, h4) {
+  font-weight: 600;
+  font-size: 1.08em;
+  margin: 15px 0 6px;
+}
+.assistant p,
+.assistant ul,
+.assistant ol {
+  margin: 6px 0 10px;
+}
+.assistant ol,
+.assistant ul {
+  padding-left: 21px;
+}
+.assistant blockquote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--focus);
+}
+.assistant table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+}
+.assistant :is(td, th) {
+  border: 1px solid var(--edge);
+  padding: 4px 6px;
+  text-align: left;
+}
+code,
+pre {
+  font: 0.95em/1.55 var(--vscode-editor-font-family, monospace);
+}
+code {
+  background: var(--vscode-textCodeBlock-background, var(--hover));
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+pre {
+  background: var(--vscode-textCodeBlock-background, var(--hover));
+  position: relative;
+  padding: 28px 10px 10px;
+  margin: 9px 0;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+}
+pre code {
+  display: block;
+  padding: 0;
+  background: none;
+  font-size: 1em;
+  overflow: auto;
+}
+pre button {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font: 11px var(--vscode-font-family, system-ui);
+}
+.assistant > button {
+  font-size: 0.86em;
+  color: var(--dim);
+  padding: 2px 4px;
+}
+.assistant button svg {
+  width: 14px;
+  height: 14px;
+}
+.error {
+  color: var(--vscode-errorForeground, #ed8985);
+}
+#progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+#progress::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--edge);
+  border-top-color: var(--accent);
+  animation: spin 0.85s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #progress::before {
+    animation: none;
+  }
+}
+@media (max-width: 255px) {
+  .controls button {
+    padding: 3px;
+  }
+  #effort svg,
+  #model svg {
+    display: none;
+  }
+}

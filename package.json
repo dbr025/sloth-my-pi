@@ -1,0 +1,179 @@
+{
+  "name": "sloth-my-pi",
+  "displayName": "Sloth My Pi",
+  "description": "A read-only VS Code sidebar for asking local models about your project with Unsloth Studio and Oh My Pi.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "dbr025",
+  "repository": "https://github.com/dbr025/sloth-my-pi",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "npm run check && npm run build && node --test test/project.test.mjs test/core.test.mjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license --out sloth-my-pi.vsix",
+    "test:omp": "node --test test/omp.integration.mjs",
+    "test:browser": "npm run build && node --test test/*.browser.mjs test/questions.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/vscode": "1.100.0",
+    "@vscode/vsce": "4.1.1",
+    "dompurify": "3.5.2",
+    "esbuild": "0.28.2",
+    "marked": "18.4.5",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "files": [
+    "dist/extension.js",
+    "dist/view.js",
+    "media/*.svg",
+    "media/*.css",
+    "media/*.html",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "slothMyPi",
+          "title": "Sloth My Pi",
+          "icon": "media/pi.svg"
+        }
+      ]
+    },
+    "views": {
+      "slothMyPi": [
+        {
+          "id": "slothMyPi.chat",
+          "name": "Sloth My Pi",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "slothMyPi.new",
+        "title": "New Chat",
+        "category": "Sloth My Pi",
+        "icon": "$(add)"
+      },
+      {
+        "command": "slothMyPi.history",
+        "title": "Chat History",
+        "category": "Sloth My Pi",
+        "icon": "$(history)"
+      },
+      {
+        "command": "slothMyPi.settings",
+        "title": "Settings",
+        "category": "Sloth My Pi",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "slothMyPi.attach",
+        "title": "Add to Sloth My Pi",
+        "category": "Sloth My Pi",
+        "icon": "$(paperclip)"
+      },
+      {
+        "command": "slothMyPi.key",
+        "title": "Set Studio API Key",
+        "category": "Sloth My Pi"
+      },
+      {
+        "command": "slothMyPi.clearKey",
+        "title": "Forget Studio API Key",
+        "category": "Sloth My Pi"
+      },
+      {
+        "command": "slothMyPi.focus",
+        "title": "Open Chat",
+        "category": "Sloth My Pi"
+      },
+      {
+        "command": "slothMyPi.refresh",
+        "title": "Refresh Models",
+        "category": "Sloth My Pi"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "slothMyPi.new",
+          "when": "view == slothMyPi.chat",
+          "group": "navigation@0"
+        },
+        {
+          "command": "slothMyPi.history",
+          "when": "view == slothMyPi.chat",
+          "group": "navigation@1"
+        },
+        {
+          "command": "slothMyPi.settings",
+          "when": "view == slothMyPi.chat",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "slothMyPi.attach",
+          "when": "resourceScheme == file",
+          "group": "navigation@10"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "slothMyPi.attach",
+          "when": "resourceScheme == file",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "slothMyPi.attach",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus && resourceScheme == file"
+      }
+    ],
+    "configuration": {
+      "title": "Sloth My Pi",
+      "properties": {
+        "slothMyPi.server": {
+          "type": "string",
+          "scope": "application",
+          "default": "http://127.0.0.1:8888/v1",
+          "description": "Local Unsloth Studio API URL. Only loopback addresses are allowed."
+        },
+        "slothMyPi.ompPath": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "description": "Absolute path to the Oh My Pi executable. By default Sloth My Pi tries ~/.local/bin/omp and PATH."
+        }
+      }
+    }
+  }
+}

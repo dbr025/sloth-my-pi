@@ -1,0 +1,84 @@
+.pi-question {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--vscode-focusBorder);
+  border-radius: 8px;
+  background: var(--vscode-editorWidget-background);
+  color: var(--vscode-editorWidget-foreground);
+}
+.pi-question h3 {
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+.pi-question p {
+  margin: 8px 0;
+}
+.pi-question fieldset {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+}
+.pi-question legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.pi-question label {
+  display: block;
+  margin: 8px 0;
+}
+.pi-question small {
+  display: block;
+  opacity: 0.75;
+  margin: 4px 0 0 22px;
+}
+.pi-question input:not([type='radio']):not([type='checkbox']):not([type='hidden']),
+.pi-question textarea,
+.pi-question select {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 5px 0;
+  padding: 7px 9px;
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: 4px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  font: inherit;
+}
+.pi-question textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.pi-question input[type='radio'],
+.pi-question input[type='checkbox'] {
+  margin: 0 7px 0 0;
+  accent-color: var(--vscode-focusBorder);
+}
+.pi-question-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pi-question button {
+  border: 0;
+  border-radius: 4px;
+  padding: 7px 12px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+.pi-question button.secondary {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+.pi-question :focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+}
+.pi-question[data-answered='true'] {
+  opacity: 0.65;
+}
+.pi-question :disabled {
+  cursor: default;
+}

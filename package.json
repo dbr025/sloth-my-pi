@@ -2,7 +2,7 @@
   "name": "sloth-my-pi",
   "displayName": "Sloth My Pi",
   "description": "A read-only VS Code sidebar for asking local models about your project with Unsloth Studio and Oh My Pi.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "publisher": "dbr025",
   "repository": "https://github.com/dbr025/sloth-my-pi",
@@ -48,6 +48,7 @@
     "dist/extension.js",
     "dist/view.js",
     "media/*.svg",
+    "media/pi.png",
     "media/*.css",
     "media/*.html",
     "THIRD_PARTY_NOTICES.md"
@@ -175,5 +176,6 @@
         }
       }
     }
-  }
+  },
+  "icon": "media/pi.png"
 }
